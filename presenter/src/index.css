@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Surfaces (dark) ──────────────────────────────────────────── */
+  --color-bg:            #04040e;
+  --color-surface:       rgba(14, 12, 30, 0.7);
+  --color-surface-2:     rgba(22, 18, 48, 0.6);
+  --color-surface-3:     rgba(32, 26, 64, 0.5);
+  --color-border:        rgba(139, 92, 246, 0.18);
+  --color-border-strong: rgba(139, 92, 246, 0.4);
+
+  /* ── Text ─────────────────────────────────────────────────────── */
+  --color-fg:            #ede9ff;
+  --color-fg-muted:      #9b93c8;
+  --color-fg-subtle:     #5b5480;
+
+  /* ── Accent — Vibrant violet ──────────────────────────────────── */
+  --color-accent:        #8b5cf6;
+  --color-accent-hover:  #a78bfa;
+  --color-accent-fg:     #ffffff;
+  --color-accent-muted:  rgba(139, 92, 246, 0.15);
+
+  /* ── Status ───────────────────────────────────────────────────── */
+  --color-success:       #34d399;
+  --color-warn:          #fbbf24;
+  --color-danger:        #f87171;
+
+  /* ── Radius ───────────────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* ── Elevation ────────────────────────────────────────────────── */
+  --shadow-elev-1: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(139,92,246,0.1);
+  --shadow-elev-2: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.15), 0 0 24px rgba(139,92,246,0.08);
+  --shadow-glow:   0 0 0 3px rgba(139,92,246,0.35), 0 4px 24px rgba(139,92,246,0.25);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+html, body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #04040e;
+  background-image:
+    /* top-right glow */
+    radial-gradient(ellipse 1000px 700px at 85% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
+    /* left mid glow */
+    radial-gradient(ellipse 700px 600px at -10% 40%, rgba(99, 56, 220, 0.14), transparent 55%),
+    /* bottom center cyan hint */
+    radial-gradient(ellipse 900px 400px at 50% 110%, rgba(56, 189, 248, 0.07), transparent 55%),
+    /* subtle grid */
+    linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px);
+  background-size: auto, auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: #ede9ff;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* ── Reduce motion ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Markdown (doc preview pane) ──────────────────────────────────── */
+.markdown {
+  color: var(--color-fg);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  color: var(--color-fg);
+}
+.markdown h1 { font-size: 22px; margin-top: 0; }
+.markdown h2 { font-size: 17px; }
+.markdown h3 {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-fg-subtle);
+  font-weight: 600;
+}
+.markdown p  { margin: 0.85em 0; color: var(--color-fg-muted); }
+.markdown strong { color: var(--color-fg); font-weight: 600; }
+.markdown em { font-style: italic; }
+.markdown a {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(139,92,246,0.35);
+}
+.markdown a:hover { text-decoration-color: var(--color-accent-hover); }
+.markdown ul, .markdown ol {
+  padding-left: 1.2em;
+  margin: 0.85em 0;
+  color: var(--color-fg-muted);
+}
+.markdown li { margin: 0.3em 0; }
+.markdown li::marker { color: var(--color-accent); }
+.markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 2px 6px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 4px;
+  color: #c4b5fd;
+}
+.markdown pre {
+  margin: 1.2em 0;
+  padding: 16px 20px;
+  background: rgba(10, 8, 24, 0.8);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-fg);
+}
+.markdown blockquote {
+  margin: 1.2em 0;
+  padding: 0.1em 1em;
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-fg-muted);
+  background: rgba(139, 92, 246, 0.08);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+  font-size: 13px;
+}
+.markdown th, .markdown td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+}
+.markdown th  { color: var(--color-fg); font-weight: 600; }
+.markdown td  { color: var(--color-fg-muted); }
+.markdown hr  { border: 0; border-top: 1px solid var(--color-border); margin: 2em 0; }
+
+/* ── highlight.js — dark palette ─────────────────────────────────── */
+.markdown .hljs            { color: #c4b5fd; background: transparent; }
+.markdown .hljs-keyword,
+.markdown .hljs-built_in   { color: #f472b6; }
+.markdown .hljs-string,
+.markdown .hljs-attr       { color: #86efac; }
+.markdown .hljs-number,
+.markdown .hljs-literal    { color: #38bdf8; }
+.markdown .hljs-comment    { color: #5b5480; font-style: italic; }
+.markdown .hljs-title,
+.markdown .hljs-name       { color: #a78bfa; }
+.markdown .hljs-params     { color: #ede9ff; }
+
+/* ── Pulse ring (active timeline row) ────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0   rgba(139,92,246,0.6); }
+  70%  { box-shadow: 0 0 0 10px rgba(139,92,246,0);   }
+  100% { box-shadow: 0 0 0 0   rgba(139,92,246,0);    }
+}
+.animate-pulse-ring { animation: pulse-ring 1.8s cubic-bezier(.4,0,.6,1) infinite; }
+
+/* ── Shimmer skeleton ─────────────────────────────────────────────── */
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to   { background-position:  400px 0; }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(139,92,246,0.05) 0%,
+    rgba(139,92,246,0.15) 50%,
+    rgba(139,92,246,0.05) 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.8s infinite linear;
+}
+
+/* ── Floating orb ambient animation ──────────────────────────────── */
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+/* ── Glass card glow on hover ─────────────────────────────────────── */
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(139, 92, 246, 0.18); }
+  50%       { border-color: rgba(139, 92, 246, 0.4); }
+}
+
+/* ── Gradient text utility ────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Neon glow button ─────────────────────────────────────────────── */
+.btn-glow {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.15);
+  transition: box-shadow 0.2s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 28px rgba(139, 92, 246, 0.6), 0 0 56px rgba(139, 92, 246, 0.25);
+}
+
+/* ── Noise texture overlay ────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+* { position: relative; z-index: 1; }
+body::before { z-index: 0; }
